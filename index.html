@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Batch Profile — Sample</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1 id="programName">MBA-PGPEx — Batch Profile (Sample)</h1>
+      <p id="subtitle">One-year residential program — Executive cohort summary</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary card">
+      <div class="left">
+        <h2>Batch snapshot</h2>
+        <ul class="stats">
+          <li><strong id="size">30</strong> Students</li>
+          <li>Avg. age: <strong id="avgAge">29.1</strong></li>
+          <li>Avg. work exp: <strong id="avgExp">6.2 yrs</strong></li>
+          <li>Acceptance rate: <strong id="acceptRate">9%</strong></li>
+        </ul>
+      </div>
+      <div class="right">
+        <h3>Program highlights</h3>
+        <p id="highlights">Leadership, Innovation, Management & Technical Compliance (L.I.F.T); 8-week capstone; 2-week international immersion; 720+ learning hours.</p>
+      </div>
+    </section>
+
+    <section class="card industries">
+      <h2>Industry diversity</h2>
+      <div id="industryGrid" class="grid"></div>
+    </section>
+
+    <section class="card roles">
+      <h2>Functional background</h2>
+      <div id="rolesGrid" class="grid"></div>
+    </section>
+
+    <section class="card contact">
+      <h2>Reference (source)</h2>
+      <p>This sample layout uses fields and labels taken from the provided IIM Mumbai Batch One Pager and Brochure (used as visual & data reference). See the footer for file references.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Data shown is sample — change `data.js` to update values. Source docs used: Batch One Pager & IIM Mumbai brochure. </small>
+      <p class="refs">
+        Source files: <span id="ref1"></span> <span id="ref2"></span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    // Render data from data.js (global `BATCH`)
+    const B = window.BATCH;
+
+    // header
+    document.getElementById('programName').textContent = B.programName;
+    document.getElementById('subtitle').textContent = B.tagline;
+
+    // summary
+    document.getElementById('size').textContent = B.size;
+    document.getElementById('avgAge').textContent = B.avgAge;
+    document.getElementById('avgExp').textContent = B.avgExp;
+    document.getElementById('acceptRate').textContent = B.acceptRate;
+    document.getElementById('highlights').textContent = B.highlights;
+
+    // industry grid
+    const ig = document.getElementById('industryGrid');
+    ig.innerHTML = '';
+    B.industry.forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'pill';
+      card.innerHTML = `<strong>${it.name}</strong><span>${it.pct}%</span>`;
+      ig.appendChild(card);
+    });
+
+    // roles grid
+    const rg = document.getElementById('rolesGrid');
+    rg.innerHTML = '';
+    B.roles.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'pill';
+      card.innerHTML = `<strong>${r.name}</strong><span>${r.pct}%</span>`;
+      rg.appendChild(card);
+    });
+
+    // footer refs (file citations from uploaded files)
+    document.getElementById('ref1').innerHTML = 'Batch One Pager (uploaded). :contentReference[oaicite:2]{index=2}';
+    document.getElementById('ref2').innerHTML = 'IIM Mumbai PGPEx Brochure (uploaded). :contentReference[oaicite:3]{index=3}';
+  </script>
+</body>
+</html>
